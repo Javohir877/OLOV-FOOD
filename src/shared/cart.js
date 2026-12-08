@@ -1,11 +1,15 @@
 /* Savat hisob-kitobi — sof funksiyalar (React holatiga bog'liq emas) */
-import { OPTIONS, COMBO, PROMO_CODES, WHEEL_PROMOS, DELIVERY, BONUS } from "./data.js";
+import { OPTIONS, COMBO, PROMO_CODES, WHEEL_PROMOS, DELIVERY, BONUS, SEASON, seasonOn } from "./data.js";
 import { Store } from "./store.js";
 
 // Bugungi "Kun taklifi" (hours.js/dealToday) — sahifa ochilganda setDeal bilan o'rnatiladi
 let DEAL = null;
 export const setDeal = (d) => { DEAL = d; };
-export const priceOf = (p) => (DEAL && DEAL.product.id === p.id ? DEAL.price : p.price);
+// Qishki chegirma foizi (mavsum tugagach — 0)
+export const salePct = (p) => (seasonOn() && SEASON.sale[p.id]) || 0;
+const salePrice = (p) => { const k = salePct(p); return k ? Math.round((p.price * (1 - k / 100)) / 1000) * 1000 : p.price; };
+// Taomning hozirgi narxi: kun taklifi va qishki chegirmadan qaysi arzon bo'lsa — o'sha
+export const priceOf = (p) => Math.min(salePrice(p), DEAL && DEAL.product.id === p.id ? DEAL.price : p.price);
 
 export function dishUnit(p, sizeId, extras) {
   const o = OPTIONS[p.cat] || {};
@@ -62,7 +66,7 @@ export function addToCart(cart, line) {
 }
 
 // Admin promokodlari + omad g'ildiragi kodlari
-export const promoOf = (code) => (code && (PROMO_CODES[code] || WHEEL_PROMOS[code])) || null;
+export const promoOf = (code) => (code && (PROMO_CODES[code] || WHEEL_PROMOS[code] || (seasonOn() && SEASON.codes[code]))) || null;
 export const bonusBalance = () => Math.max(0, Math.round(Store.get("opus_bonus", 0)));
 export const earnedFor = (total) => Math.round((total * BONUS.rate) / 100 / 100) * 100;
 
