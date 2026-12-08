@@ -11,6 +11,7 @@ import { DishSheet, TrackerSheet, Toasts, Confetti } from "./components/Sheets.j
 import { Checkout, PaySheet } from "./components/Checkout.jsx";
 import { flushTelegram } from "../shared/telegram.js";
 import LiveOrder from "./components/LiveOrder.jsx";
+import WinterSale from "./components/Winter.jsx";
 
 function Shell() {
   const { setTicketOpen, setDishId, setPay, pay, setTracker, setCheckoutOpen, dishId, tracker, checkoutOpen } = useShop();
@@ -43,6 +44,7 @@ function Shell() {
       <Header />
       <main>
         <Hero />
+        <WinterSale />
         <Deal />
         <Combo />
         <Menu />
