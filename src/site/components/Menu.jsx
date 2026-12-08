@@ -1,6 +1,6 @@
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Flame, Star, Heart, Search, Plus, Minus } from "lucide-react";
-import { dishLine } from "../../shared/cart.js";
+import { Flame, Star, Heart, Search, Plus, Minus, Snowflake } from "lucide-react";
+import { dishLine, priceOf, salePct } from "../../shared/cart.js";
 import { CATEGORIES, catIcon } from "../../shared/data.js";
 import { fmt } from "../../shared/format.js";
 import { Img } from "../../shared/Img.jsx";
@@ -23,7 +23,9 @@ const DishCard = memo(function DishCard({ p, qty, lineKey }) {
   const { setDishId, addDish, changeQty, deal, favs, toggleFav } = useShop();
   const fav = favs.includes(p.id);
   const isDeal = deal && deal.product.id === p.id;
-  const b = isDeal ? ["badge--hot", `−${deal.percent}%`] : BADGES[p.badge];
+  const now = priceOf(p), cut = now < p.price;
+  const winter = !isDeal && salePct(p) && now < p.price;
+  const b = winter ? ["badge--winter", <><Snowflake size={12} aria-hidden="true" />−{salePct(p)}%</>] : isDeal ? ["badge--hot", `−${deal.percent}%`] : BADGES[p.badge];
   return (
     <article
       className="dish" style={{ "--cat": CAT_HUE[p.cat] }} tabIndex={0} aria-label={p.name}
@@ -40,7 +42,7 @@ const DishCard = memo(function DishCard({ p, qty, lineKey }) {
         <p>{p.desc}</p>
         <span className="dish__meta"><b><Star size={12} fill="currentColor" aria-hidden="true" /> {p.rating.toFixed(1)}</b> · {p.weight} · {p.kcal} kkal</span>
         <div className="dish__buy">
-          <span className="price">{isDeal && <s className="price__old">{fmt(p.price)}</s>}{fmt(isDeal ? deal.price : p.price)} <small>so'm</small></span>
+          <span className="price">{cut && <s className="price__old">{fmt(p.price)}</s>}{fmt(now)} <small>so'm</small></span>
           {/* "+" standart variantni darhol qo'shadi; kartochkani bosish sozlash oynasini ochadi */}
           {qty ? (
             <div className="qty" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
