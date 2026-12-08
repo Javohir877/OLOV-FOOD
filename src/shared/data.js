@@ -127,6 +127,21 @@ export const WHEEL_PROMOS = {
   OMADYOL: { type: "delivery", label: "Bepul yetkazish (omad)" },
 };
 
+// Qishki mavsum: from..until oralig'ida sayt qishki ko'rinishda, sale'dagi taomlar arzonlashadi,
+// codes — mavsum promokodlari (admin ro'yxatidan alohida, xuddi g'ildirak kodlaridek)
+export const SEASON = {
+  from: "2026-12-01T00:00:00+05:00",
+  until: "2027-01-08T00:00:00+05:00",
+  newYear: "2027-01-01T00:00:00+05:00",
+  sale: { bucket: 25, "pizza-pepperoni": 20, "burger-double": 20, "wings-hot": 15, milkshake: 30, cheesecake: 25 },
+  codes: {
+    YANGIYIL: { type: "percent", value: 25, label: "−25% Yangi yil", min: 200000 },
+    QISH15: { type: "percent", value: 15, label: "−15% qishki" },
+    QORBOBO: { type: "delivery", label: "Bepul yetkazish (Qorbobo)" },
+  },
+};
+export const seasonOn = (now = Date.now()) => now >= Date.parse(SEASON.from) && now < Date.parse(SEASON.until);
+
 // open/close: "HH:MM"; yopilish vaqti ochilishdan kichik bo'lsa — yarim tundan keyin yopiladi
 // region — xaritadagi viloyat (src/shared/uzmap.js dagi id), lat/lon — xaritadagi nuqta
 export const BRANCHES = [
