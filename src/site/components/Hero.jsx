@@ -3,6 +3,9 @@ import { CATEGORIES } from "../../shared/data.js";
 import { Img } from "../../shared/Img.jsx";
 import { fmt } from "../../shared/format.js";
 import { useShop } from "../shop.jsx";
+import { priceOf } from "../../shared/cart.js";
+import { seasonOn } from "../../shared/data.js";
+import { Snow } from "./Winter.jsx";
 
 /* Bosh ekran: butun kenglikdagi ko'mir rangli polosa. Chapda sarlavha,
    o'ngda chetgacha cho'zilgan haqiqiy taom fotosi (navbat bilan almashadi).
@@ -59,7 +62,9 @@ export default function Hero() {
           ))}
         </div>
 
+        {seasonOn() && <Snow />}
         <div className="hero__inner">
+          {seasonOn() && <a href="#winter" className="hero__season">Yangi yil menyusi · chegirmalar 30% gacha</a>}
           <h1 className="hero__title"><span>Olov ustida</span><span>pishgan</span></h1>
           <p className="hero__lead">Burger, lavash, pitsa va tovuq. Toshkent bo'ylab 30 daqiqada eshigingizgacha.</p>
           <div className="hero__cta">
@@ -72,7 +77,7 @@ export default function Hero() {
           <div className="hero__now" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             <button className="hero__dish" onClick={() => setDishId(s.id)}>
               <span className="hero__dish-name">{s.name}</span>
-              <span className="hero__dish-price">{fmt(s.price)} so'm</span>
+              <span className="hero__dish-price">{priceOf(s) < s.price && <s>{fmt(s.price)}</s>}{fmt(priceOf(s))} so'm</span>
             </button>
             <div className="hero__dots" role="tablist" aria-label="Taomlar">
               {slides.map((p, i) => (
