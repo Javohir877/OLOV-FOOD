@@ -1,5 +1,5 @@
 /* Ish vaqti va "Kun taklifi" — sayt va admin uchun umumiy */
-import { SETTINGS } from "./data.js";
+import { SETTINGS, SEASON, seasonOn } from "./data.js";
 
 const mins = (s) => { const [h, m] = String(s || "0:0").split(":").map(Number); return h * 60 + (m || 0); };
 
@@ -21,7 +21,8 @@ export function dealToday(products, now = new Date()) {
   let product = null;
   if (d.mode === "fixed") product = products.find((p) => p.id === d.id && !p.hidden) || null;
   else {
-    const list = products.filter((p) => !p.hidden && MAIN_CATS.includes(p.cat));
+    // qishki chegirmadagi taomlar kun taklifiga tushmaydi — ikki chegirma bir taomga to'qnashmasin
+    const list = products.filter((p) => !p.hidden && MAIN_CATS.includes(p.cat) && !(seasonOn(now.getTime()) && SEASON.sale[p.id]));
     if (list.length) {
       const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
       product = list[day % list.length];
