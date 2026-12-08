@@ -1,8 +1,8 @@
-/* OLOV FOOD — service worker: saytni tez ochadi va internet uzilganda ham oxirgi nusxani ko'rsatadi.
+﻿/* OLOV FOOD — service worker: saytni tez ochadi va internet uzilganda ham oxirgi nusxani ko'rsatadi.
    - Sahifa va config.json: avval internetdan (yangi bo'lsin), bo'lmasa — saqlangan nusxadan
    - Rasmlar, JS, CSS: avval saqlangan nusxadan (tez), bo'lmasa — internetdan olib saqlaymiz
    Admin panel (admin.html) va Telegram so'rovlari hech qachon keshlanmaydi. */
-const CACHE = "olov-food-v13"; // v2: WebP rasmlar — eski JPG kesh tozalanadi
+const CACHE = "olov-food-v14"; // v2: WebP rasmlar — eski JPG kesh tozalanadi
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html"])).catch(() => {}));
