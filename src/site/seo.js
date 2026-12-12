@@ -3,7 +3,7 @@
 import { BRANCHES, CATEGORIES, RATING, SETTINGS } from "../shared/data.js";
 import { Store } from "../shared/store.js";
 
-const SITE = "https://javohir877.github.io/OLOV-FOOD/";
+const SITE = "https://olovfood.pages.dev/";
 const abs = (src) => (src && src.indexOf("assets/") === 0 ? SITE + src : undefined);
 
 export function injectSeo() {
