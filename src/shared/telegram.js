@@ -99,3 +99,12 @@ export function notifyRating(o) {
     r.comment ? `💬 <i>${esc(r.comment)}</i>` : "",
   ].filter(Boolean).join("\n") });
 }
+
+// Franshiza arizasi — bot serveri xabarni o'zi tuzib egasiga yuboradi
+export async function sendLead(lead) {
+  if (!TELEGRAM.api) throw new Error("no api");
+  const r = await fetch(TELEGRAM.api + "/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(r.status === 429 ? "limit" : j.error || "fail");
+  return true;
+}
