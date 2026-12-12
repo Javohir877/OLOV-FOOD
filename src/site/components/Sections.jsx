@@ -7,6 +7,7 @@ import { BRANCHES, PAY_LOGOS, RATING, REVIEWS, SETTINGS, TELEGRAM, catIcon } fro
 import { fmt, som } from "../../shared/format.js";
 import { Img, LogoTile } from "../../shared/Img.jsx";
 import { useShop } from "../shop.jsx";
+import { Eyebrow } from "./Home.jsx";
 
 export function Kitchen() {
   // Fotolar ekranga kirganda stol ustiga birin-ketin "tashlanadi" (bir marta)
@@ -48,9 +49,10 @@ export function Reviews() {
     tr.scrollBy({ left: dir * (tr.firstElementChild.offsetWidth + 16), behavior: "smooth" });
   };
   return (
-    <section className="reviews" id="reviews">
+    <section className="reviews panel" id="reviews">
       <div className="reviews__head">
         <div>
+          <Eyebrow n="07">Fikrlar</Eyebrow>
           <h2>Mijozlarimiz fikri</h2>
         </div>
         <div className="rating">
@@ -117,8 +119,9 @@ export function Branches() {
   }, [focus]);
 
   return (
-    <section className="branches" id="branches">
+    <section className="branches panel" id="branches">
       <div className="section-title">
+        <Eyebrow n="08">Filiallar</Eyebrow>
         <h2>Filiallarimiz</h2>
         <p>O'zbekiston bo'ylab {BRANCHES.length} ta filial, {regions.length} ta hududda. Xaritadagi nuqta ustiga boring va filialni tanlang.</p>
       </div>
@@ -170,7 +173,7 @@ export function Track() {
     if (id) openTracker(id);
   };
   return (
-    <section className="track" id="track">
+    <section className="track panel" id="track">
       <div className="track__box">
         <div>
           <h2>Buyurtmangiz qayerda?</h2>
@@ -201,7 +204,7 @@ export function Footer() {
         </div>
         <div>
           <h4>Aloqa</h4>
-          <p><a href={"tel:" + SETTINGS.phone.replace(/s/g, "")}>{SETTINGS.phone}</a><br /><a href={"https://t.me/" + TELEGRAM.username} target="_blank" rel="noopener"><Send size={14} aria-hidden="true" /> Telegram botda buyurtma</a></p>
+          <p><a href={"tel:" + SETTINGS.phone.replace(/\s/g, "")}>{SETTINGS.phone}</a><br /><a href={"https://t.me/" + TELEGRAM.username} target="_blank" rel="noopener"><Send size={14} aria-hidden="true" /> Telegram botda buyurtma</a></p>
         </div>
         <div>
           <h4>To'lov usullari</h4>
