@@ -66,7 +66,11 @@ export const hasCachedConfig = () => !!REMOTE;
 
 /* Saytdagi config.json ni yuklash (sahifa ochilganda bir marta).
    Natija: true — saqlangan nusxadan farqli yangi sozlamalar keldi */
-export async function loadRemoteConfig(url = "config.json") {
+// Admin config.json ni GitHub repoga yozadi. GitHub Pages'da u sayt yonida turadi,
+// boshqa joyda (Cloudflare Pages: olovfood.pages.dev) — to'g'ridan-to'g'ri repodan olinadi
+export const CONFIG_URL = typeof location !== "undefined" && location.hostname.endsWith("github.io")
+  ? "config.json" : "https://raw.githubusercontent.com/Javohir877/OLOV-FOOD/main/config.json";
+export async function loadRemoteConfig(url = CONFIG_URL) {
   let changed = false;
   try {
     const r = await fetch(url, { cache: "no-cache" });
