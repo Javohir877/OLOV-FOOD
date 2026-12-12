@@ -129,3 +129,25 @@ $url = (& $gh api "repos/$full/pages" --jq .html_url 2>$null)
 Write-Host ""
 Write-Host "Repo:   https://github.com/$full  (manba kodi: source tarmog'i)"
 if ($url) { Write-Host "Sayt:   $url  (1-2 daqiqada yangilanadi)" }
+
+# 6) Cloudflare Pages — asosiy manzil: https://olovfood.pages.dev
+#    Admin panel faqat GitHub Pages'da qoladi (kaliti o'sha brauzerda saqlangan) — bu yerda unga yo'naltiriladi.
+#    config.json ni sayt to'g'ridan-to'g'ri GitHub repodan oladi, shuning uchun admin o'zgarishlari bu yerda ham ko'rinadi.
+$wrangler = Join-Path $root "bot\node_modules\.bin\wrangler.cmd"
+if (Test-Path $wrangler) {
+  $cf = Join-Path $env:TEMP "olov-food-cf"
+  if (Test-Path $cf) { Remove-Item $cf -Recurse -Force }
+  Copy-Item $dist $cf -Recurse
+  Remove-Item (Join-Path $cf "admin.html"), (Join-Path $cf ".nojekyll"), (Join-Path $cf "README.md") -ErrorAction SilentlyContinue
+  [IO.File]::WriteAllText((Join-Path $cf "_redirects"), "/admin.html https://$($owner.ToLower()).github.io/$Repo/admin.html 302`n/admin https://$($owner.ToLower()).github.io/$Repo/admin.html 302`n", $utf8)
+  Write-Host ""
+  Write-Host "== Cloudflare Pages =="
+  Push-Location $env:TEMP
+  & $wrangler pages deploy $cf --project-name olovfood --branch main --commit-dirty=true
+  $cfOk = $LASTEXITCODE -eq 0
+  Pop-Location
+  Remove-Item $cf -Recurse -Force -ErrorAction SilentlyContinue
+  if ($cfOk) { Write-Host "Cloudflare: https://olovfood.pages.dev" } else { Write-Warning "Cloudflare'ga joylab bo'lmadi (npx wrangler login qilinganmi?)" }
+} else {
+  Write-Warning "wrangler topilmadi (bot\node_modules) — Cloudflare'ga joylanmadi"
+}
