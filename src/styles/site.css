@@ -1977,3 +1977,22 @@ a.contact__row:hover { color: var(--gold); }
 .bonusapp__qr { align-items: center; }
 .combo.panel, .reviews.panel, .branches.panel { background-image: none; }
 .nav .chip-btn { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 10px 26px -14px rgba(0, 0, 0, .6); }
+
+/* franshiza arizasi */
+.lead { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; padding: 30px; border-radius: 28px; background: #fff; }
+.lead__head, .lead__wide, .lead__foot { grid-column: 1 / -1; }
+.lead__head h3, .lead--ok h3 { margin: 0 0 4px; font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-size: 26px; }
+.lead__head p, .lead--ok p { margin: 0; color: var(--muted); }
+.lead label { display: grid; gap: 6px; }
+.lead label span { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.lead input, .lead select, .lead textarea { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid var(--stroke); border-radius: 14px; background: var(--bg-2); font: inherit; font-size: 16px; color: var(--char); transition: border-color .2s, background .2s; }
+.lead textarea { resize: vertical; min-height: 90px; }
+.lead input:focus, .lead select:focus, .lead textarea:focus { outline: none; border-color: var(--char); background: #fff; }
+.lead__foot { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; }
+.lead__foot .pill { cursor: pointer; font-family: inherit; }
+.lead__foot .pill[disabled] { opacity: .6; cursor: default; }
+.lead__err { margin: 0 auto 0 0; color: var(--fire-2); font-weight: 700; font-size: 14px; }
+.lead--ok { grid-template-columns: 1fr; justify-items: start; gap: 10px; }
+.lead--ok .pill { margin-top: 8px; background: var(--char); color: #fff; cursor: pointer; font-family: inherit; }
+.lead__check { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #E4F3EC; color: #145A42; animation: chipIn .5s cubic-bezier(.2, 1.6, .35, 1) both; }
+@media (max-width: 700px) { .lead { grid-template-columns: 1fr; padding: 22px; } .lead__foot .pill { width: 100%; } }
