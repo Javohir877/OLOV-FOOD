@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { ShopProvider, useShop, isDocked } from "./shop.jsx";
 import Header from "./components/Header.jsx";
-import Hero from "./components/Hero.jsx";
+import { Stage, Marquee, About, Numbers, Promos, Why, BonusApp, Franchise, Faq } from "./components/Home.jsx";
 import Combo from "./components/Combo.jsx";
 import Deal from "./components/Deal.jsx";
 import Menu from "./components/Menu.jsx";
 import Wheel from "./components/Wheel.jsx";
-import { Kitchen, Reviews, Branches, Track, Footer, Cartbar } from "./components/Sections.jsx";
+import { Reviews, Branches, Track, Footer, Cartbar } from "./components/Sections.jsx";
 import { DishSheet, TrackerSheet, Toasts, Confetti } from "./components/Sheets.jsx";
 import { Checkout, PaySheet } from "./components/Checkout.jsx";
 import { flushTelegram } from "../shared/telegram.js";
@@ -43,15 +43,22 @@ function Shell() {
     <>
       <Header />
       <main>
-        <Hero />
+        <Stage />
+        <Marquee />
         <WinterSale />
+        <About />
+        <Numbers />
+        <Menu />
+        <Promos />
         <Deal />
         <Combo />
-        <Menu />
-        <Kitchen />
         <Wheel />
+        <Why />
+        <BonusApp />
         <Reviews />
         <Branches />
+        <Franchise />
+        <Faq />
         <Track />
       </main>
       <Footer />
