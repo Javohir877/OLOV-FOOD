@@ -10,6 +10,8 @@ import { regionStats } from "../../shared/UzMap.jsx";
 import { fmt, som } from "../../shared/format.js";
 import { Img } from "../../shared/Img.jsx";
 import { useShop } from "../shop.jsx";
+import { sendLead } from "../../shared/telegram.js";
+import { REGION_NAME } from "../../shared/UzMap.jsx";
 import { Snow, Garland } from "./Winter.jsx";
 
 export const Eyebrow = ({ n, children }) => <span className="eyebrow">{n} / {children}</span>;
@@ -318,11 +320,58 @@ export function Franchise() {
             <div><dt>Royalti</dt><dd>5%</dd></div>
             <div><dt>O'zini oqlash</dt><dd>14 oydan</dd></div>
           </dl>
-          <p>Qo'ng'iroq qiling — taqdimot, moliyaviy model va bo'sh hududlarni yuboramiz.</p>
+          <p>Ariza qoldiring yoki qo'ng'iroq qiling — taqdimot, moliyaviy model va bo'sh hududlarni yuboramiz.</p>
           <a className="pill pill--fire" href={tel(SETTINGS.phone)}><Phone size={18} aria-hidden="true" /> {SETTINGS.phone}</a>
         </div>
+        <LeadForm />
       </div>
     </section>
+  );
+}
+
+function LeadForm() {
+  const [v, setV] = useState({ name: "", phone: "+998 ", city: "", email: "", comment: "" });
+  const [st, setSt] = useState("idle"); // idle | sending | ok | error | limit
+  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const submit = async (e) => {
+    e.preventDefault();
+    if (st === "sending") return;
+    setSt("sending");
+    try { await sendLead(v); setSt("ok"); }
+    catch (err) { setSt(err.message === "limit" ? "limit" : "error"); }
+  };
+  if (st === "ok") {
+    return (
+      <div className="lead lead--ok" role="status">
+        <span className="lead__check"><Check size={30} aria-hidden="true" /></span>
+        <h3>Arizangiz qabul qilindi!</h3>
+        <p>{v.name.split(" ")[0]}, menejerimiz 1 ish kuni ichida {v.phone} raqamiga qo'ng'iroq qiladi.</p>
+        <button type="button" className="pill" onClick={() => { setV({ name: "", phone: "+998 ", city: "", email: "", comment: "" }); setSt("idle"); }}>Yana ariza yuborish</button>
+      </div>
+    );
+  }
+  return (
+    <form className="lead" onSubmit={submit}>
+      <div className="lead__head">
+        <h3>Ariza qoldiring</h3>
+        <p>Taqdimot, moliyaviy model va bo'sh hududlar ro'yxatini yuboramiz.</p>
+      </div>
+      <label><span>Ism *</span><input required minLength={2} maxLength={80} autoComplete="name" value={v.name} onChange={set("name")} placeholder="Ismingiz" /></label>
+      <label><span>Telefon *</span><input required type="tel" inputMode="tel" autoComplete="tel" minLength={9} maxLength={20} value={v.phone} onChange={set("phone")} /></label>
+      <label><span>Shahar</span>
+        <select value={v.city} onChange={set("city")}>
+          <option value="">Tanlang</option>
+          {Object.values(REGION_NAME).sort((a, b) => a.localeCompare(b)).map((n) => <option key={n}>{n}</option>)}
+        </select>
+      </label>
+      <label><span>Email</span><input type="email" maxLength={80} autoComplete="email" value={v.email} onChange={set("email")} placeholder="pochta@misol.uz" /></label>
+      <label className="lead__wide"><span>Izoh</span><textarea rows={3} maxLength={1000} value={v.comment} onChange={set("comment")} placeholder="Joy bormi, qachon ochmoqchisiz, savollaringiz..." /></label>
+      <div className="lead__foot">
+        {st === "error" && <p className="lead__err">Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring yoki qo'ng'iroq qiling.</p>}
+        {st === "limit" && <p className="lead__err">Juda ko'p urinish. Bir daqiqadan keyin qayta yuboring.</p>}
+        <button className="pill pill--dark" type="submit" disabled={st === "sending"}><Send size={18} aria-hidden="true" /> {st === "sending" ? "Yuborilmoqda..." : "Arizani yuborish"}</button>
+      </div>
+    </form>
   );
 }
 
