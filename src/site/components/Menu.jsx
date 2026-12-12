@@ -6,6 +6,7 @@ import { fmt } from "../../shared/format.js";
 import { Img } from "../../shared/Img.jsx";
 import { useShop } from "../shop.jsx";
 import Ticket from "./Ticket.jsx";
+import { Eyebrow } from "./Home.jsx";
 
 // Har bir taom turining o'z rangi: menyuda chegaralar, nurlar va sarlavhalarda ishlatiladi
 export const CAT_HUE = { burger: "#FF7A1A", pizza: "#E8253A", lavash: "#FFC94D", chicken: "#FF9F43", hotdog: "#D6457A", snack: "#F5D547", drink: "#3BC9DB", dessert: "#FF6FAE" };
@@ -118,8 +119,9 @@ export default function Menu() {
   const reset = () => refilter(() => { setTag(""); setQuery(""); setSort(""); });
 
   return (
-    <section className="menu" id="menu">
+    <section className="menu panel" id="menu">
       <aside className="rail">
+        <Eyebrow n="03">Menyu</Eyebrow>
         <h2 className="rail__title">Menyu</h2>
         <label className="search">
           <Search size={17} aria-hidden="true" />
