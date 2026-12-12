@@ -81,7 +81,7 @@ export default function WinterSale() {
   };
 
   return (
-    <section className="winter" id="winter" aria-labelledby="winter-title">
+    <section className="winter panel" id="winter" aria-labelledby="winter-title">
       <Snow density={0.8} />
       <div className="winter__in wrap">
         <div className="winter__head">
