@@ -18,7 +18,7 @@ export default function Deal() {
   const h = Math.floor(left / 36e5), m = Math.floor((left % 36e5) / 6e4), s = Math.floor((left % 6e4) / 1000);
   const p = deal.product;
   return (
-    <section className="deal" id="deal">
+    <section className="deal panel" id="deal">
       <div className="deal__card">
         <span className="deal__ghost" aria-hidden="true">−{deal.percent}%</span>
         <div className="deal__img" onClick={() => setDishId(p.id)}>
