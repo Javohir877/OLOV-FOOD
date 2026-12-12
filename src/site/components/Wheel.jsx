@@ -81,7 +81,7 @@ export default function Wheel() {
   };
 
   return (
-    <section className="wheel-band" id="wheel">
+    <section className="wheel-band panel" id="wheel">
       <div className="wheel">
         <div className="wheel__text">
           <h2>Omad g'ildiragi</h2>
