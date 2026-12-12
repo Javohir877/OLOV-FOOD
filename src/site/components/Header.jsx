@@ -3,7 +3,6 @@ import { ShoppingBag, MapPin, Phone } from "lucide-react";
 import { noEmoji } from "../../shared/format.js";
 import { useShop } from "../shop.jsx";
 import { SETTINGS, seasonOn } from "../../shared/data.js";
-import { Garland } from "./Winter.jsx";
 import { sound } from "../../shared/sound.js";
 
 /* OLOV FOOD belgisi — olov tili */
@@ -28,7 +27,7 @@ function SantaHat() {
   );
 }
 
-const LINKS = [["#menu", "Menyu"], ["#combo", "Kombo"], ["#wheel", "Omad"], ["#branches", "Filiallar"], ["#track", "Kuzatish"]];
+const LINKS = [["#about", "Biz haqimizda"], ["#menu", "Menyu"], ["#promos", "Aksiyalar"], ["#branches", "Filiallar"], ["#franchise", "Franshiza"], ["#faq", "Aloqa"]];
 
 export default function Header() {
   const { totals, openTicket, bumpKey, open } = useShop();
@@ -57,7 +56,7 @@ export default function Header() {
       </div>
 
       <header className="nav">
-        <a href="#" className="brand" aria-label="OLOV FOOD">
+        <a href="#top" className="brand" aria-label="OLOV FOOD">
           <span className="brand__sticker"><BrandIcon />{seasonOn() && <SantaHat />}</span>
           <span className="brand__name">OLOV<em>FOOD</em></span>
         </a>
@@ -74,7 +73,6 @@ export default function Header() {
           <button className={"hamburger" + (navOpen ? " is-open" : "")} onClick={() => setNavOpen(!navOpen)} aria-label="Menyu"><span /><span /></button>
         </div>
       </header>
-      <Garland />
     </>
   );
 }
