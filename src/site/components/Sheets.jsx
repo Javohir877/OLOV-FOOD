@@ -31,7 +31,7 @@ function useLast(value) {
 }
 
 /* ---------- Taom oynasi (o'lcham + qo'shimchalar) ---------- */
-const SITE = "https://javohir877.github.io/OLOV-FOOD/";
+const SITE = "https://olovfood.pages.dev/";
 
 function DishBody({ p, onDone }) {
   const { addDish, favs, toggleFav, toast } = useShop();
