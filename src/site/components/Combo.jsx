@@ -30,7 +30,7 @@ export default function Combo() {
   const add = () => { addCombo(items.map((p) => p.id)); setOpen(false); };
 
   return (
-    <section className="combo wrap" id="combo">
+    <section className="combo panel" id="combo">
       <header className="sec-head">
         <h2>Kombo yig'ing</h2>
         <p>Har qatordan bittadan tanlang. Uchtasi birga {COMBO.discount}% arzonroq.</p>
